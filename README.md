@@ -1,25 +1,23 @@
-# Functional Fitness 1.2 – PWA
+# FUNCTIONAL Fitness 1.4 – Mobile PWA
 
-Statische, eigenständige Web-App ohne externe Bibliotheken, Tracking oder Server-Datenbank. Der Code ist öffentlich hostbar. Persönliche Daten werden erst im lokalen App-Speicher hinterlegt.
+## Aktualisierung einer bereits installierten App
+1. Aktives Training beenden und in der App unter Einstellungen einen JSON-Export sichern.
+2. ZIP entpacken; alle enthaltenen Dateien direkt in das bisherige GitHub-Pages-Repository (Root) hochladen und gemeinsam committen. `index.html`, `sw.js`, `manifest.webmanifest`, alle drei PNG-Icons und `.nojekyll` müssen im selben Verzeichnis liegen. `.nojekyll` ist im Finder ggf. erst nach Cmd+Shift+. sichtbar. README ist optional.
+3. GitHub Pages muss den neuen Commit veröffentlicht haben. Bestehende Safari-Tabs und Home-Bildschirm-App schließen, anschließend online wieder öffnen; ggf. zweimal. Die alte 1.3-Oberfläche hat noch keinen Update-Knopf. Nach erfolgreicher Aktualisierung zeigt der Kopf FUNCTIONAL / 1.4.
+4. Ab 1.4 wird beim Öffnen und bei Rückkehr in die App nach Updates gesucht; bei wartendem Update erscheint ein Hinweis. Installiere es erst nach Abschluss laufender Trainings. In Einstellungen gibt es eine manuelle Update-Suche. Ungespeicherte Eingaben können bei einem Update verloren gehen.
+5. Daten bleiben im bestehenden lokalen Speicher derselben Installation/Webadresse. Die Datenformatversion und der Speicherschlüssel wurden nicht geändert. Nicht die Home-Bildschirm-App oder Websitedaten löschen. Mac und iPhone synchronisieren nicht automatisch.
 
-## GitHub Pages
+## Neu in 1.4
+- Zeitbudget 20/30/45 min per Tipp, freie Minutenwahl weiterhin möglich (15–45 min Kraft/Mobility/Conditioning, 15–1440 min Ausdauer).
+- Gerätebezeichnung bei Übung und Gewicht, bei zwei Kurzhanteln je Hantel; einarmiges KB-Bodendrücken und KB-Schulterdrücken eindeutig benannt. IDs bleiben unverändert.
+- Alle 70 Übungen mit Perspektivbezeichnung je SVG; die 18 Übungen der Schwierigkeitsstufe 3 zeigen 3–4 Positionen. Einige weitere Grafiken wurden korrigiert, u.a. Liegestütz, Goblet Squat, Floor Press. Schematische Orientierung, keine vollständige Technikanleitung oder anatomisch validierte Darstellung. Beim Turkish Get-up nur vier ausgewählte Phasen.
+- Korrekte Equipment-Hinweise für leeres/unvollständiges Profil; bei Warnzeichen kein automatisch generiertes oder freies Training, klarer Hinweis zur Abklärung. Keine medizinische Diagnose.
+- Service Worker Shell-Cache `functional-shell-1.4.0`, vollständiges Paket erforderlich. Aktivierung einer neuen Version nicht mitten im Training erzwingen. Bei jedem künftigen Release muss die Shell-Cache-Version in `index.html` UND `sw.js` gemeinsam erhöht werden; Dateien gemeinsam veröffentlichen.
 
-1. Ein neues öffentliches Repository (z. B. `functional-fitness`) erstellen.
-2. **Die Dateien aus diesem Ordner** direkt in die Wurzel des Repositorys hochladen (index.html, sw.js, manifest.webmanifest, alle drei PNG-Icons, optional README.md und .nojekyll). Nicht das ZIP selbst hochladen.
-3. Settings → Pages → Build and deployment → Source: Deploy from a branch → main / (root) → Save.
-4. Die von Pages angezeigte HTTPS-Adresse in Safari öffnen. Nie persönliche JSON-Daten in das öffentliche Repository hochladen.
-5. Teilen → Zum Home-Bildschirm → ggf. „Als Web-App öffnen“ aktivieren → Hinzufügen. App über das neue Symbol öffnen. Auf macOS: Safari → Ablage → Zum Dock hinzufügen (sofern unterstützt).
-6. In der installierten App unter Einstellungen entweder vorhandenen JSON-Export aus V1/V1.1 oder das separat bereitgestellte persönliche Profil importieren. Das Profil enthält keine Historie; niemals über einen vorhandenen Trainingsverlauf importieren. Kurzhantelgewichte manuell ergänzen. Daten zwischen Geräten sind nicht automatisch synchronisiert.
-7. Unter Einstellungen den Offline-Status prüfen; ggf. „Dauerhaften Speicher anfragen“ wählen. App erneut im Flugmodus öffnen und Testtraining durchführen. JSON exportieren und nach dem Schließen/erneuten Öffnen die Historie überprüfen.
+## Tests dieser Änderung
+- Chromium mobile 393 px, eingebettetes HTML mit simuliertem localStorage: 20/30/45 min, individuelle 27 min, Equipment-Hinweis, Warnzeichen-Blockade, Push-Plan, Aufwärmen überspringen, Satzbestätigung, Seite und Gewichtslabel, keine horizontale Überbreite, keine JS-Laufzeitfehler in diesem Ablauf. Alle 70 SVG-Sequenzen erzeugt und Perspektivlabels vorhanden; alle 18 Übungen der Stufe 3 mit 3–4 Phasen. Keine fachliche Einzelprüfung aller Bilder.
+- JavaScript-Syntax von App und Service Worker geprüft. Service-Worker-Handler mit gemocktem Cache geprüft: fünf Assets, fehlendes Asset führt zu Fehler, explizite Aktivierung, alte Shell entfernen, Navigation aus Cache. Kein echter SW-Installationstest: lokale HTTP-Adresse war in der Testumgebung blockiert.
+- Offen: echte GitHub-Pages-Aktualisierung 1.3→1.4, Safari/iPhone, Flugmodus, echte Speicherpersistenz und Timer im Hintergrund. Nach Installation selbst prüfen und regelmäßig JSON sichern.
 
-## Updates
-
-Für spätere Versionen dieselbe HTTPS-Adresse verwenden. Vor jedem Update JSON exportieren. Der Service Worker lädt das neue Offline-Paket bei Online-Nutzung und aktiviert es, wenn alte App-Fenster geschlossen sind. Bei Änderungen des Offline-Pakets die Cache-Versionsnummer in sw.js erhöhen. Datenformat und Speicher-Key aus V1/V1.1 bleiben erhalten. Daten sind an den jeweiligen Origin und das Browser-/App-Profil gebunden. Import ersetzt den Datenstand erst nach Validierung und Bestätigung.
-
-## Grenzen
-
-Die Installation über HTTPS, Service Worker und dauerhafte Speicherung auf dem iPhone wurden nicht praktisch getestet. Browser können lokale Daten entfernen; persist() ist eine Anfrage, keine Garantie. Timer können bei gesperrtem Bildschirm unterbrochen werden; die verbleibende Zeit wird anhand von Zeitstempeln rekonstruiert. Keine automatische Geräte-Synchronisation. Bei Beschwerden sind die Übungsfilter konservative Orientierung, keine medizinische Freigabe. Bei neuen, stechenden, zunehmenden oder starken Beschwerden nicht automatisch starten. Komplexe explosive Bewegungen nicht unter starker Ermüdung ausführen.
-
-## Tests
-
-JavaScript-Syntaxprüfung (Node) und Chromium-Simulation mit eingebettetem HTML, 393px breitem Viewport und simuliertem localStorage. Geprüft: Import eines persönlichen Startprofils, 15-Minuten-Plan, vier Beschwerderegionen plus alte Texte, Warnzeichen, vier Conditioning-Formate bei zwei Intensitäten, nachträgliche Bewertung, Abschlussberichtdaten, simulierte Wiederherstellung, horizontaler Überlauf. Keine JS-Laufzeitfehler in diesen Tests. Echte Navigation zu localhost wurde durch die Testumgebung blockiert; daher kein realer Service-Worker-, Offline-, iOS- oder macOS-Test.
+## Datenschutz und Betrieb
+Öffentliches Repository enthält nur den generischen App-Code, keine persönliche Profil- oder Trainings-JSON. Die App hat kein Backend für Trainingsdaten; Daten liegen lokal. Persistenz ist browserabhängig. Nur die App-Dateien werden bei Online-Updates vom Host geladen. Persönliche JSON-Dateien separat in der installierten App importieren. Komplexe ballistische Übungen bleiben bewusst nicht Teil automatischer ermüdender Standardzirkel.
