@@ -1,3 +1,21 @@
+# FUNCTIONAL Fitness 1.9.4 · Ausgewogene Kraftprogression
+Release-Kandidat, 19.12.2026. Grundlage: 1.9.3 (offline PWA, 71 Übungen).
+
+## Aktualisierung
+1. Aktives Training beenden und JSON-Sicherung außerhalb der App speichern.
+2. Alle acht PWA-Dateien gemeinsam im bestehenden GitHub-Pages-Projekt ersetzen/committen, inklusive .nojekyll. Keine QA-Dateien oder persönliche JSON-Sicherung veröffentlichen.
+3. App online öffnen, Update bestätigen, Version 1.9.4 und Historie überprüfen. Neustart und Flugmodus testen; Websitedaten nicht löschen.
+4. Deine bereits aktivierten persönlichen Startwerte bleiben erhalten. Keine erneute Aktivierung nötig.
+5. In Hotelmodus bei Bedarf die temporäre stabile erhöhte Auflage ausdrücklich auswählen.
+
+## Änderungen
+- Lokale Beinkraft getrennt vom Schutz für intensive Ausdauer: bei erholten Beinen dosierte Sätze vor/nach HYROX bzw. nach sehr langen Touren, ohne Ausdauerqualitätssperren aufzuheben. Keine garantierte Beinbelastung bei Beschwerden/Ermüdung.
+- „Knapp“ hält Wiederholungen stabil; einmalig „schwer“/0 RIR senkt nächste Wiederholungsvorgabe. Globale Entlastung nicht durch einzelne stagnierende Übung auslösen.
+- Längere Rotation bei fortgesetztem Bewegungsmuster führt nicht pauschal zur Lastreduktion. Reduzierte Beinreize zählen nicht als reguläre Laststeigerungsnachweise.
+- Hotel: stärkerer statischer Ausfallschritt, einbeinige Hüftbrücke und Tempo-/Haltevarianten für Trainierte. Stabile Auflage nur bewusst wählen. Bulgarian Split Squat 14 kg × 10 je Seite als vorsichtiger abgeleiteter Einstufungsvorschlag bei bekannter Kraftbasis.
+- QA: 24/24 neue Logikprüfungen, 19/19 wiederholte Personalisierungsprüfungen, 2.340 Plankombinationen und 9/9 Service-Worker-Mocktests. Zwei 12-Wochen-Simulationen. Echtes Browser-/iPhone-Update offen. Details im separaten Prüfbericht.
+
+## Historische Dokumentation: 1.9.3
 # FUNCTIONAL Fitness 1.9.3 – Training im Alltag
 Release-Kandidat, 19.12.2026. Grundlage: 1.9.2. Offline-PWA, 71 Übungen.
 
