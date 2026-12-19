@@ -1,3 +1,22 @@
+# FUNCTIONAL Fitness 1.9.3 – Training im Alltag
+Release-Kandidat, 19.12.2026. Grundlage: 1.9.2. Offline-PWA, 71 Übungen.
+
+## Update
+1. Laufendes Training beenden, vollständige JSON-Sicherung außerhalb der App speichern und alte PWA behalten.
+2. Alle acht Dateien des PWA-Pakets gemeinsam in die Wurzel des vorhandenen GitHub-Pages-Projekts hochladen bzw. committen. Kein QA-Archiv und keine persönliche JSON-Sicherung veröffentlichen.
+3. App online öffnen, wartendes Update ggf. bestätigen, Version 1.9.3 und Historie überprüfen. Neustart und Flugmodus selbst testen, keine Websitedaten löschen.
+4. Auf Start „Persönliche Startwerte“ öffnen, Werte prüfen und einmal „Startwerte übernehmen“ bestätigen. Sie sind nur Startvorschläge, keine erfundenen Verlaufsdaten. Neue dokumentierte Leistungen erhalten Vorrang. Profil-Ausstattung wird nicht geändert.
+5. „Nur Eigengewicht“ aktiviert Hotelmodus für die nächste Planung; „Meine Ausstattung“ stellt die regulären Geräte wieder her.
+6. Im Satztraining „Beide Seiten abgeschlossen“ nur dann wählen, wenn wirklich beide Seiten mit den angezeigten identischen Werten absolviert wurden. Bei Bedarf separat bestätigen oder „Seiten getrennt einstellen“ wählen.
+7. Abweichungen beim Abschluss prüfen; gespeicherte Protokolle lassen sich unter Verlauf > Details / Bericht > Protokoll korrigieren gezielt ändern.
+
+## Wesentliche Änderungen
+- Geräteauswahl direkt am Start, neue Startwert-Vorgaben, Set-/Seitentransfer als editierbare Vorschläge, gemeinsame Seitenbestätigung und Undo, größere Fortschrittsanzeige, Übungsvorschau, gezielte Historienkorrektur.
+- 4-s-Dead-Bug als eigene Übung, Progressionshinweise für alle Übungen, manuell wählbares Tempo für geeignete Kraftübungen. Zeitbudget und bisherige Schutzmechanismen bleiben bestehen.
+- Optionale neue Datenfelder, stabiler Speicherschlüssel. Downgrade auf 1.9.2 nach Nutzung neuer Übung kann neue Daten nicht lesen. Vorab-Sicherung aufbewahren.
+- Testumfang: 19/19 Node-VM-Tests mit simulierten DOM-/Speicher-APIs; 2.340 gültige Plankombinationen; 9/9 Service-Worker-Mocktests. Echter Browser-/iPhone-Test offen, Chromium-Binärdatei nicht verfügbar. Siehe Prüfbericht und QA-Paket.
+
+## Vorherige Version: 1.9.2 (historische Dokumentation)
 # FUNCTIONAL Fitness 1.9.2 – Training Coordination & Skitour
 
 Release-Kandidat, 14.12.2026. Grundlage: vollständiges Release 1.9.1. Lokale Offline-PWA, 70 Übungen, keine externen Bibliotheken und keine persönlichen Daten im öffentlichen App-Paket.

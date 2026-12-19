@@ -1,5 +1,5 @@
 // Versioned, scoped shell. Consume each body before fetching the next file.
-const RELEASE='1.9.2';
+const RELEASE='1.9.3';
 const ROOT=new URL('./',self.location.href);
 const PREFIX='functional-shell-'+encodeURIComponent(ROOT.pathname)+'-';
 const CACHE=PREFIX+RELEASE;
